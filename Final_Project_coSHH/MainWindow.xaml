@@ -1,0 +1,1094 @@
+﻿<Window x:Class="COSHH_App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:COSHH_App"
+        mc:Ignorable="d"
+       Title="COSHH Assessment Form" Height="768" Width="1366"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFF5F5F5"
+        WindowState="Maximized">
+    <Window.Resources>
+        <!-- General styles for consistency -->
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Arial"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Arial"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="LayoutTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1.2" ScaleY="1.2" />
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Styles mirroring HTML CSS -->
+        <Style x:Key="SectionTitleStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFD4D4D4"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#FFCCCCCC"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="Background" Value="#FFF8D7DA"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="ButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF2C3E50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="UploadAreaBorderStyle" TargetType="Border">
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#FF3498DB"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="ImageUploadAreaBorderStyle" TargetType="Border">
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#e74c3c"/>
+            <Setter Property="Background" Value="#fdedec"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="HazardHeaderStyle" TargetType="TextBlock">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style x:Key="TableHeaderStyle" TargetType="Border">
+            <Setter Property="Background" Value="#f0f0f0"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="TableHeaderTextStyle" TargetType="TextBlock">
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style x:Key="BilingualLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <Style x:Key="FirstAidInputStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="Width" Value="Auto"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Height" Value="Auto"/>
+            <Setter Property="MinHeight" Value="25"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+        </Style>
+
+        <Style x:Key="ProcedureInputStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="StorageListStyle" TargetType="ItemsControl">
+            <Setter Property="Margin" Value="0"/>
+        </Style>
+
+        <Style x:Key="StorageListItemStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="BorderBrush" Value="#FFEEEEEE"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#FF2C3E50" Padding="15">
+            <TextBlock Text="COSHH Assessment Form" 
+                       Foreground="White" 
+                       FontSize="24" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Main Content - Split View -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Side - SDS View / Upload Area -->
+            <!-- Left Side - SDS View / Upload Area -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <Border BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="10" Background="White">
+                    <StackPanel>
+                        <!-- SDS Title -->
+                        <Border Background="#FFA7A09F" Padding="10">
+                            <TextBlock Text="SDS" 
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           TextAlignment="Center"/>
+                        </Border>
+
+                        <!-- Upload Section - سيتم إخفاؤه بعد الرفع -->
+                        <Border x:Name="UploadSection" BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="10" Padding="15" Background="#FFE8F4FD" CornerRadius="5">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Text="📁" FontSize="24" Foreground="#FF3498DB" Margin="0,0,10,0"/>
+                                    <TextBlock Text="Upload Your SDS" FontSize="16" FontWeight="Bold"/>
+                                </StackPanel>
+
+                                <Border Style="{StaticResource UploadAreaBorderStyle}" 
+                            Margin="0 10 0 0"
+                            MouseLeftButtonDown="UploadArea_MouseLeftButtonDown"
+                            AllowDrop="True"
+                            DragEnter="UploadArea_DragEnter"
+                            DragLeave="UploadArea_DragLeave"
+                            Drop="UploadArea_Drop"
+                            x:Name="UploadArea">
+                                    <Border.Effect>
+                                        <DropShadowEffect ShadowDepth="2" Opacity="0.3"/>
+                                    </Border.Effect>
+                                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="📄" FontSize="48" Foreground="#FF3498DB" Width="71"/>
+                                        <TextBlock x:Name="UploadTitleTextBlock" Text="Upload file PDF or WORD " 
+                                       FontWeight="Bold" TextAlignment="Center" Margin="0 10 0 5"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- File Display Area - سيظهر بعد الرفع -->
+                        <Border x:Name="FileDisplayArea" Margin="10" BorderBrush="#CCCCCC" BorderThickness="1" Padding="20" Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock x:Name="UploadedFileName" FontWeight="Bold" FontSize="16" TextAlignment="Center" Margin="0,0,0,10"/>
+                                <TextBlock x:Name="UploadedFileSize" FontSize="14" TextAlignment="Center" Margin="0,0,0,20"/>
+
+                                <!-- معاينة الملف -->
+                                <Image x:Name="UploadedFilePreview" MaxWidth="400" MaxHeight="300" Stretch="Uniform" Visibility="Collapsed"/>
+
+                                <!-- محتوى النص للملفات النصية -->
+                                <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto" Visibility="Collapsed" x:Name="TextContentScrollViewer">
+                                    <TextBlock x:Name="UploadedTextContent" TextWrapping="Wrap" FontSize="12"/>
+                                </ScrollViewer>
+                            </StackPanel>
+                        </Border>
+
+                        <ProgressBar x:Name="LoadingProgressBar" Height="10" Margin="10" Visibility="Collapsed" IsIndeterminate="True"/>
+                        <TextBlock x:Name="LoadingTextBlock" Text="جاري تحليل الملف..." HorizontalAlignment="Center" Margin="0 5 0 0" Visibility="Collapsed"/>
+                        <TextBlock x:Name="StatusMessageTextBlock" Margin="10" TextAlignment="Center" FontWeight="Bold" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+            <!-- Divider -->
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Width="5" Background="#FFCCCCCC" VerticalAlignment="Stretch"/>
+
+            <!-- Right Side - COSHH Assessment Form -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" x:Name="RightSideScrollViewer">
+                <Border BorderBrush="#FFCCCCCC" BorderThickness="1" Margin="10" Background="White" x:Name="RightSideContainer">
+                    <StackPanel>
+
+                        <!-- Form Header -->
+                        <StackPanel Margin="15">
+                            <TextBlock Text="COSHH Assessment Form" 
+                                       Foreground="Black"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       TextAlignment="Center"
+                                       Margin="0 0 0 5"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Form Ref.: F-HSE-053" FontSize="12"/>
+                                <TextBlock Grid.Column="1" Text="Form Rev.: 05" FontSize="12" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="Page: 1 of 3" FontSize="12" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- GENERAL INFORMATION Section -->
+                        <Border Style="{StaticResource SectionTitleStyle}">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="GENERAL INFORMATION" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="معلومات عامة" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- General Information Grid -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.25*"/>
+                                <ColumnDefinition Width="0.25*"/>
+                                <ColumnDefinition Width="0.25*"/>
+                                <ColumnDefinition Width="0.25*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Row 1: Product Name, COSHH Assess. No. -->
+                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Product Name:"/>
+                                    <LineBreak/>
+                                    <Run Text="اسم المنتج" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBox x:Name="ProductNameTextBox" BorderThickness="0"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="COSHH Assess. No.:"/>
+                                    <LineBreak/>
+                                    <Run Text="التقييم رقم" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,1,1">
+                                <TextBox x:Name="CoshhNumberTextBox" BorderThickness="0"/>
+                            </Border>
+
+                            <!-- Row 2: Description, Assessed by -->
+                            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Description of Substance:"/>
+                                    <LineBreak/>
+                                    <Run Text="وصف المادة" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBox x:Name="DescriptionTextBox" BorderThickness="0"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Assessed by:"/>
+                                    <LineBreak/>
+                                    <Run Text="قيم من قبل" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="AssessedByTextBox" BorderThickness="0"/>
+                            </Border>
+
+                            <!-- Row 3: Appearance (Form, Color, Location) -->
+                            <Border Grid.Row="2" Grid.Column="0" Grid.RowSpan="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Appearance of Substance:"/>
+                                    <LineBreak/>
+                                    <Run Text="شكل المادة" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Form / طبيعة المادة" Margin="5" VerticalAlignment="Center" FontWeight="Bold"/>
+                                    <TextBox Grid.Column="1" x:Name="AppearanceFormTextBox" Margin="5" BorderThickness="1" BorderBrush="#CCCCCC" Height="25"/>
+                                    <TextBlock Grid.Column="2" Text="Location of Usage:" Margin="5" VerticalAlignment="Center" FontWeight="Bold"/>
+                                    <TextBox Grid.Column="3" x:Name="LocationTextBox" Margin="5" BorderThickness="1" BorderBrush="#CCCCCC" Height="25"/>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Color / اللون" Margin="5" VerticalAlignment="Center" FontWeight="Bold"/>
+                                    <TextBox Grid.Column="1" x:Name="AppearanceColorTextBox" Margin="5" BorderThickness="1" BorderBrush="#CCCCCC" Height="25"/>
+                                    <TextBlock Grid.Column="2" Text="مكان الاستخدام" Margin="5" VerticalAlignment="Center" FontWeight="Bold" FlowDirection="RightToLeft"/>
+                                    <TextBox Grid.Column="3" x:Name="LocationArabicTextBox" Margin="5" BorderThickness="1" BorderBrush="#CCCCCC" Height="25" Text="في مواقع العمل" FlowDirection="RightToLeft"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Row 4: Exposure Limits, Quantity Used -->
+                            <Border Grid.Row="4" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Workplace Exposure Limits:"/>
+                                    <LineBreak/>
+                                    <Run Text="حدود التعرض لها في مكان العمل" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="4" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBox x:Name="ExposureLimitsTextBox" BorderThickness="0"/>
+                            </Border>
+                            <Border Grid.Row="4" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}">
+                                    <Run Text="Quantity Used:"/>
+                                    <LineBreak/>
+                                    <Run Text="الكمية المستخدمة" FlowDirection="RightToLeft"/>
+                                </TextBlock>
+                            </Border>
+                            <Border Grid.Row="4" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="QuantityUsedTextBox" BorderThickness="0"/>
+                            </Border>
+
+                            <!-- Row 5: MSDS Attached -->
+                            <Border Grid.Row="5" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="MSDS Attached:"/>
+                            </Border>
+                            <Border Grid.Row="5" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="MSDSAttachedTextBox" BorderThickness="0"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- HAZARDS IDENTIFICATION SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="HAZARDS IDENTIFICATION" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="تعريف الأخطار" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Hazards Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Hazard Labels with Icons -->
+                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="☠️" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Toxic / سام" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="⚠️" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Harmful / Irritant / مضرة" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="🌳" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Environmental Hazard / مضر بالبيئة" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="🔥" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Flammable / شديد الاشتعال" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="💧" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Corrosive / آكل للجلد" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="💣" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Explosive / متفجرة" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="6" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="❤️‍🩹" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Health Hazard / مضر بالصحة" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="7" BorderBrush="Black" BorderThickness="1,1,0,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="🎇" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Oxidizing / مؤكسدة" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="8" BorderBrush="Black" BorderThickness="1,1,1,0" Background="White">
+                                <StackPanel>
+                                    <TextBlock Text="⛽" Style="{StaticResource HazardHeaderStyle}" FontSize="20"/>
+                                    <TextBlock Text="Compressed Gas / غاز مضغوط" Style="{StaticResource HazardHeaderStyle}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Checkboxes Row -->
+                            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="ToxicCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="HarmfulCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="EnvironmentalCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="FlammableCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="CorrosiveCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="ExplosiveCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="6" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="HealthHazardCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="7" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="OxidizingCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="8" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <CheckBox x:Name="CompressedGasCheck"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- ROUTE OF EXPOSURE SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="ROUTE OF EXPOSURE" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="طرق التعرض" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Exposure Routes Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Row 1 -->
+                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Skin / الجلد"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="SkinExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Eyes / العين"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="EyesExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Inhalation / الاستنشاق"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="InhalationExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="6" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Users of the product / المستخدمين للمنتج"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="7" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="UsersProductCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="8" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Members of public / العامة"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="9" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="PublicMembersCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="10" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Visitors / الزائرين"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="11" BorderBrush="Black" BorderThickness="1,1,1,1">
+                                <CheckBox x:Name="VisitorsCheck"/>
+                            </Border>
+
+                            <!-- Row 2 -->
+                            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Ingestion / الابتلاع"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="IngestionExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Cuts/Abrasions / القطع / السحجات"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="CutsExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Other / أخرى"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="OtherExposureCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="6" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Other workers / عمال آخرين"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="7" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="OtherWorkersCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="8" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Young persons / الشباب"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="9" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="YoungPersonsCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="10" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBlock Style="{StaticResource FieldLabelStyle}" Text="Other / أخرى"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="11" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <CheckBox x:Name="OtherRiskCheck"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- PPE REQUIREMENTS SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="PPE REQUIREMENTS" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="معدات الوقاية الشخصية المطلوبة" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- PPE Requirements Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🧤" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Gloves / جوانتي" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="GlovesCheck"/>
+                            </Border>
+                            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="👓" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Goggles / نظارات" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="GogglesCheck"/>
+                            </Border>
+                            <Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="😷" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Dust Mask / كمامة غبارية" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="5" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="DustMaskCheck"/>
+                            </Border>
+                            <Border Grid.Column="6" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🦺" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Body protection / حماية الجسم" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="7" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="BodyProtectionCheck"/>
+                            </Border>
+                            <Border Grid.Column="8" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🛡️" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Face shield / حامي الوجه" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="9" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="FaceShieldCheck"/>
+                            </Border>
+                            <Border Grid.Column="10" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="👢" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Footwear / حذاء امان" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="11" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="FootwearCheck"/>
+                            </Border>
+                            <Border Grid.Column="12" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🫁" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Respirator / جهاز تنفس" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="13" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="RespiratorCheck"/>
+                            </Border>
+                            <Border Grid.Column="14" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="⋯" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Other / أخرى" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="15" BorderBrush="Black" BorderThickness="1,1,1,1">
+                                <CheckBox x:Name="OtherPPECheck"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- FIRE FIGHTING MEASURES SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="FIRE FIGHTING MEASURES" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="إجراءات مقاومة الحريق" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Fire Fighting Measures Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🚿" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Water spray / رشاش مياه" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="WaterSprayCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🧯" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Carbon dioxide / ثاني أكسيد الكربون" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="CO2Check"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🧂" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Dry powder / بودرة جافة" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="DryPowderCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="6" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🧼" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Foam / فوم" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="7" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="FoamCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="8" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🛏️" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Fire blanket / بطانية حريق" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="9" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <CheckBox x:Name="FireBlanketCheck"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="10" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="🔔" Style="{StaticResource FieldLabelStyle}" FontSize="20"/>
+                                    <TextBlock Text="Raise alarm / انذار الحريق" Style="{StaticResource FieldLabelStyle}"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="11" BorderBrush="Black" BorderThickness="1,1,1,1">
+                                <CheckBox x:Name="RaiseAlarmCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="12" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBlock x:Name="FireNACell" Text="N/A" TextAlignment="Center" FontWeight="Bold" Padding="10"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- FIRST AID AND EMERGENCY MEASURES SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="FIRST AID AND EMERGENCY MEASURES" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="الإسعافات الأولية وإجراءات الطوارئ" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <Grid Margin="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- English First Aid -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="First Aid Measures:" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Eye contact:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidEyeEnTextBox" Style="{StaticResource FirstAidInputStyle}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Inhalation:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidInhalationEnTextBox" Style="{StaticResource FirstAidInputStyle}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Skin contact:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidSkinEnTextBox" Style="{StaticResource FirstAidInputStyle}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="Ingestion:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidIngestionEnTextBox" Style="{StaticResource FirstAidInputStyle}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Arabic First Aid -->
+                            <StackPanel Grid.Column="2" FlowDirection="RightToLeft">
+                                <TextBlock Text="إجراءات الإسعافات الأولية:" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="ملامسة العين:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidEyeArTextBox" Style="{StaticResource FirstAidInputStyle}" FlowDirection="RightToLeft"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="الاستنشاق:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidInhalationArTextBox" Style="{StaticResource FirstAidInputStyle}" FlowDirection="RightToLeft"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="ملامسة الجلد:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidSkinArTextBox" Style="{StaticResource FirstAidInputStyle}" FlowDirection="RightToLeft"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBlock Text="الابتلاع:" Width="100" FontWeight="Bold"/>
+                                    <TextBox x:Name="FirstAidIngestionArTextBox" Style="{StaticResource FirstAidInputStyle}" FlowDirection="RightToLeft"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- SPILLAGE PROCEDURES SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="SPILLAGE PROCEDURES" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="الإجراءات في حالة الانسكاب" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Spillage Procedures Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource TableHeaderStyle}">
+                                <TextBlock Text="SPILLAGE PROCEDURES (English)" Style="{StaticResource TableHeaderTextStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource TableHeaderStyle}">
+                                <TextBlock Text="الإجراءات في حالة الانسكاب (العربية)" Style="{StaticResource TableHeaderTextStyle}" FlowDirection="RightToLeft"/>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBox x:Name="SpillagePrecautionsEnTextBox" Style="{StaticResource ProcedureInputStyle}"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="SpillagePrecautionsArTextBox" Style="{StaticResource ProcedureInputStyle}" FlowDirection="RightToLeft"/>
+                            </Border>
+
+                            <Border Grid.Row="2" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBox x:Name="SpillageEnvironmentalEnTextBox" Style="{StaticResource ProcedureInputStyle}"/>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="SpillageEnvironmentalArTextBox" Style="{StaticResource ProcedureInputStyle}" FlowDirection="RightToLeft"/>
+                            </Border>
+
+                            <Border Grid.Row="3" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <TextBox x:Name="SpillageCleanupEnTextBox" Style="{StaticResource ProcedureInputStyle}"/>
+                            </Border>
+                            <Border Grid.Row="3" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <TextBox x:Name="SpillageCleanupArTextBox" Style="{StaticResource ProcedureInputStyle}" FlowDirection="RightToLeft"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- STORAGE REQUIREMENTS SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="STORAGE REQUIREMENTS" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="متطلبات التخزين" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Storage Requirements -->
+                        <Border Margin="15" BorderBrush="#CCCCCC" BorderThickness="1" Padding="15" MinHeight="80">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+<StackPanel Grid.Column="0" x:Name="StorageListEnPanel">
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text=""/>
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text=""/>
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text=""/>
+</StackPanel>
+
+<StackPanel Grid.Column="2" x:Name="StorageListArPanel" FlowDirection="RightToLeft">
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text="" FlowDirection="RightToLeft"/>
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text="" FlowDirection="RightToLeft"/>
+    <TextBox Style="{StaticResource StorageListItemStyle}" Text="" FlowDirection="RightToLeft"/>
+</StackPanel>                            </Grid>
+                        </Border>
+
+                        <!-- DISPOSAL REQUIREMENTS & CONTAINERS SECTION -->
+                        <Border Style="{StaticResource SectionTitleStyle}" Margin="0 15 0 0">
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="DISPOSAL REQUIREMENTS  CONTAINERS" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Grid.Column="2" Text="متطلبات التخلص الآمن والحاويات" FontWeight="Bold" FontSize="16" FlowDirection="RightToLeft"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Disposal Requirements Table -->
+                        <Grid Margin="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="Hazardous waste / مخلفات خطرة" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="Concrete waste / مخلفات خرسانية" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="General waste / مخلفات عامة" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="3" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="Organic waste / مخلفات عضوية" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="4" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="Recycle / إعادة تدوير" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="5" BorderBrush="Black" BorderThickness="1,1,0,1">
+                                <TextBlock Text="Return to supplier / إرجاع إلى المورد" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="6" BorderBrush="Black" BorderThickness="1,1,1,1">
+                                <TextBlock Text="Other / أخرى" Style="{StaticResource HazardHeaderStyle}"/>
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="HazardousWasteCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="ConcreteWasteCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="GeneralWasteCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="OrganicWasteCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="RecycleCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,0,1">
+                                <CheckBox x:Name="ReturnSupplierCheck"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="6" BorderBrush="Black" BorderThickness="1,0,1,1">
+                                <CheckBox x:Name="OtherDisposalCheck"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- Other Precautions -->
+                        <Grid Margin="15">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Other precautions:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="OtherPrecautionsEnTextBox" Style="{StaticResource FirstAidInputStyle}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" FlowDirection="RightToLeft">
+                                <TextBlock Text="احتياطات أخرى:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                <TextBox x:Name="OtherPrecautionsArTextBox" Style="{StaticResource FirstAidInputStyle}" FlowDirection="RightToLeft"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- Action Buttons -->
+        <!-- Action Buttons -->
+        <Border Grid.Row="2" Background="#FFF5F5F5" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="DownloadButton" Style="{StaticResource ButtonStyle}" Click="DownloadButton_Click" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="💾" FontSize="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Download"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ResetButton" Style="{StaticResource ButtonStyle}" Click="ResetButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔄" FontSize="16" Margin="0,0,5,0"/>
+                        <TextBlock Text="Restart"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

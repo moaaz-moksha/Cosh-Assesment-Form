@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>risk-assessment-icon-educational-risk-assessment-icon-11553476374vazf2mh9z6.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Cloudbackground.png" />
+    <None Remove="Icon%28Gas%29.png" />
+    <None Remove="Icon%28Liquid%29.png" />
+    <None Remove="Icon%28Other%29.png" />
+    <None Remove="Icon%28Solid%29.png" />
+    <None Remove="risk-assessment-icon-educational-risk-assessment-icon-11553476374vazf2mh9z6.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="risk-assessment-icon-educational-risk-assessment-icon-11553476374vazf2mh9z6.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PDFsharp" Version="6.2.2" />
+    <PackageReference Include="QuestPDF" Version="2025.7.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Cloudbackground.png">
+      <CopyToOutputDirectory></CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Icon(Gas).png" />
+    <Resource Include="Icon(Liquid).png" />
+    <Resource Include="Icon(Other).png" />
+    <Resource Include="Icon(Solid).png" />
+    <Resource Include="risk-assessment-icon-educational-risk-assessment-icon-11553476374vazf2mh9z6.ico" />
+  </ItemGroup>
+
+</Project>

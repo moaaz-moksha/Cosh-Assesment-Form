@@ -1,0 +1,7 @@
+﻿<Application x:Class="cosh_assessment_marwan.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Loginpage.xaml">
+    <Application.Resources>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,108 @@
+﻿<Page x:Class="cosh_assessment_marwan.Homepage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:cosh_assessment_marwan"
+      mc:Ignorable="d" 
+      d:DesignHeight="768" d:DesignWidth="1366"
+      Title="Homepage">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="pack://application:,,,/cloudbackground.png" />
+
+        </Grid.Background>
+
+        <Grid>
+            <Grid.Background>
+                <ImageBrush/>
+            </Grid.Background>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,20,0,40" HorizontalAlignment="Center">
+                <TextBlock Text="Hello User" 
+                           FontSize="60" FontWeight="Bold" 
+                           Foreground="Black"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Select your file" 
+                           FontSize="20" 
+                           Foreground="Black" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <Border Grid.Row="1" CornerRadius="20" 
+                    Background="White" 
+                    Padding="30" Margin="0,0,0,0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="10" Color="#D3D3D3" ShadowDepth="0"/>
+                </Border.Effect>
+
+                <StackPanel VerticalAlignment="Stretch">
+                    <TextBlock Text="Categories" 
+                               FontSize="24" FontWeight="Bold" 
+                               Foreground="Black" 
+                               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                    <Rectangle Height="1" Fill="#CCC" HorizontalAlignment="Stretch" Margin="0,0,0,20"/>
+
+                    <UniformGrid Columns="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+                        <Border Background="#FFF5F5" CornerRadius="15" Padding="20" Margin="10" MouseLeftButtonDown="Category_MouseLeftButtonDown">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Ellipse Width="40" Height="40" Margin="0,0,0,10">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="pack://application:,,,/Final_Project_coSHH;component/Icon(Solid).png" />
+
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock Text="Solid" FontWeight="Bold" FontSize="18" Foreground="Black" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F5FFF5" CornerRadius="15" Padding="20" Margin="10" MouseLeftButtonDown="Category_MouseLeftButtonDown">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Ellipse Width="40" Height="40" Margin="0,0,0,10">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Icon(Gas).png" />
+
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock Text="Gas" FontWeight="Bold" FontSize="18" Foreground="Black" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F5FBFF" CornerRadius="15" Padding="20" Margin="10" MouseLeftButtonDown="Category_MouseLeftButtonDown">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Ellipse Width="40" Height="40" Margin="0,0,0,10">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Icon(Liquid).png" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock Text="Liquid" FontWeight="Bold" FontSize="18" Foreground="Black" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#FBF5FF" CornerRadius="15" Padding="20" Margin="10" MouseLeftButtonDown="Category_MouseLeftButtonDown">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Ellipse Width="40" Height="40" Margin="0,0,0,10">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="/Icon(Other).png" />
+
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                                <TextBlock Text="Other" FontWeight="Bold" FontSize="18" Foreground="Black" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
